@@ -14,7 +14,7 @@
     godot 
     noctalia 
     discord python3
-    cava 
+    cava vesktop
     gpu-screen-recorder 
     sptlrx aider-chat
     toilet xfce4-xkb-plugin

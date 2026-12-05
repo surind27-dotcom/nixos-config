@@ -11,6 +11,7 @@
       ./modules/system/disks.nix
       ./modules/system/packages.nix
       ./modules/system/aliases.nix
+      ./modules/system/mimeapps_packages.nix
       
     ];
 #flakes enable
@@ -65,8 +66,6 @@
   # Enable the Desktop Environment.
   # services.displayManager.gdm.enable = false;
   # services.desktopManager.gnome.enable = false;
-  #KDE plasma
-  services.desktopManager.plasma6.enable = true;
   #Ly greeter
   services.displayManager.ly.enable = true;
   #niri
@@ -90,6 +89,8 @@
   '';
  };
 */
+  #Umbriel
+  programs.umbriel.enable = true;
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
