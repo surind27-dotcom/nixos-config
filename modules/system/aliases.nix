@@ -13,6 +13,7 @@
     nixup-hm      = "cd /etc/nixos && sudo nix flake update home-manager && sudo nixos-rebuild switch --flake .#nixos";
 #    nixup-drift   = "cd /etc/nixos && sudo nix flake update driftwm && sudo nixos-rebuild switch --flake .#nixos";
     nixup-zapret  = "cd /etc/nixos && sudo nix flake update zapret-discord-youtube && sudo nixos-rebuild switch --flake .#nixos";
+    nixup-umbriel = "cd /etc/nixos && sudo nix flake update umbriel && sudo nixos-rebuild switch --flake .#nixos";
 
     # Управление zapret
     zaps = "sudo systemctl status zapret-discord-youtube";       # status

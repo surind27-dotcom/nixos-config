@@ -4,13 +4,18 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
+    umbriel.url = "github:noctalia-dev/umbriel";
+    xdg-desktop-portal-umbriel.url = "github:noctalia-dev/xdg-desktop-portal-umbriel";
+    luciole.url = "github:noctalia-dev/luciole";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zapret-discord-youtube.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, zapret-discord-youtube, home-manager, ...}: {
+  outputs = { self, nixpkgs, zapret-discord-youtube, umbriel,xdg-desktop-portal-umbriel,luciole, home-manager, ...}: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -22,8 +27,10 @@
         {
           services.zapret-discord-youtube = {
             enable = true;
-            configName = "general(ALT12)";
+            configName = "general (ALT7)";
             gameFilter = "all";
+            youtubeWs = "ws-disorder2";
+            ipv6 = true;
             listGeneral = [ "gnu.org" "discord.com" "telegram.org" "guix.gnu.org" "distrowatch.com" "rutracker.org" ];
             listExclude = [ "ubisoft.com" "origin.com" ];
             ipsetAll = [ "192.168.1.0/24" "10.0.0.1" ];
@@ -39,6 +46,15 @@
           home-manager.users.danil = import ./home.nix;
           home-manager.backupFileExtension = "backup";
         }
+        #umbriel
+        umbriel.nixosModules.default{
+        programs.umbriel ={
+        enable = true;
+        portalPackage = xdg-desktop-portal-umbriel.packages.x86_64-linux.default; 
+        };
+        }
+        luciole.nixosModules.default{
+        programs.luciole.enable = true;}
       ];
     };
   };
