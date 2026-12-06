@@ -27,9 +27,9 @@
         {
           services.zapret-discord-youtube = {
             enable = true;
-            configName = "general (ALT7)";
+            configName = "general (ALT13)";
             gameFilter = "all";
-            youtubeWs = "ws-disorder2";
+            youtubeWs = "ws-disorder";
             ipv6 = true;
             listGeneral = [ "gnu.org" "discord.com" "telegram.org" "guix.gnu.org" "distrowatch.com" "rutracker.org" ];
             listExclude = [ "ubisoft.com" "origin.com" ];
