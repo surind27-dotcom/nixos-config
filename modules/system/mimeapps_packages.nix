@@ -1,9 +1,9 @@
 {pkgs,...}:
 {
 environment.systemPackages = with pkgs;[
-thunar
+#thunar
 ristretto 
-xarchiver
+#xarchiver
 gnome-disk-utility
 warehouse
 ];

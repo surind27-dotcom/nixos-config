@@ -1,6 +1,7 @@
-{pkgs, ...}:
+ {pkgs, ...}:
 { 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.bibata-cursors;
@@ -9,7 +10,7 @@
   };
 
   gtk = {
-    enable = true;
+    enable = false;
     theme = {
       name = "Nordic";
       package = pkgs.nordic;

@@ -69,9 +69,9 @@
   #Ly greeter
   services.displayManager.ly.enable = true;
   #niri
-  programs.niri.enable = true;
+  programs.niri.enable = false;
   #x11 (xfce)
-  services.xserver.enable = true;
+  services.xserver.enable = false;
   services.xserver.desktopManager.xfce.enable = false;
   services.xserver.desktopManager.xterm.enable = false;
   services.xserver.xkb = {
@@ -90,7 +90,7 @@
  };
 */
   # Enable CUPS to print documents.
-  services.printing.enable = true;
+  services.printing.enable = false;
 
 
   # Enable sound with pipewire.
@@ -129,7 +129,7 @@
   #programs.throne.enable = true;
   #programs.throne.tunMode.enable = true;
 programs.nix-ld = {
-  enable = true;
+  enable = false;
   libraries = with pkgs; [
     libx11
     libxext
@@ -157,12 +157,12 @@ programs.nix-ld = {
   ];
 };
   #Sunshine
-  services.sunshine = {
+ /* services.sunshine = {
   enable = false;
   autoStart = true;
   capSysAdmin = true;
   openFirewall = true;
-};
+};*/
   programs.appimage = {
   enable = true;
   binfmt = true;
@@ -174,9 +174,9 @@ programs.nix-ld = {
   };
 };
  programs.gamemode = {
-  enable = true;
+  enable = false;
 };
- programs.gamescope.enable = true;
+ programs.gamescope.enable = false;
   # Включает хост-модуль VirtualBox
   virtualisation.virtualbox.host.enable = true;
   virtualisation.virtualbox.host.enableExtensionPack = true;
@@ -193,11 +193,10 @@ programs.nix-ld = {
  security.polkit.enable = true;
  services.flatpak.enable = true; 
  programs.wireshark = {
- enable = true;
+ enable = false;
  package = pkgs.wireshark;
  };
-
-
+ services.gvfs.enable = true;
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 

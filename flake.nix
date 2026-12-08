@@ -2,14 +2,14 @@
   description = "NixOS configuration with zapret-discord-youtube, driftwm and home-manager";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
     umbriel.url = "github:noctalia-dev/umbriel";
     xdg-desktop-portal-umbriel.url = "github:noctalia-dev/xdg-desktop-portal-umbriel";
     luciole.url = "github:noctalia-dev/luciole";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zapret-discord-youtube.inputs.nixpkgs.follows = "nixpkgs";
@@ -27,11 +27,11 @@
         {
           services.zapret-discord-youtube = {
             enable = true;
-            configName = "general (ALT13)";
+            configName = "general (ALT14)";
             gameFilter = "all";
             youtubeWs = "ws-disorder";
             ipv6 = true;
-            listGeneral = [ "gnu.org" "discord.com" "telegram.org" "guix.gnu.org" "distrowatch.com" "rutracker.org" ];
+            listGeneral = [ "gnu.org" "discord.com" "telegram.org" "guix.gnu.org" "distrowatch.com" "rutracker.org" "codeberg.org"];
             listExclude = [ "ubisoft.com" "origin.com" ];
             ipsetAll = [ "192.168.1.0/24" "10.0.0.1" ];
             ipsetExclude = [ "203.0.113.0/24" ];
