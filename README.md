@@ -1,2 +1,2 @@
 ![Мой рабочий стол](./images/desktop.png)
-nix saves
+![Мой другой рабочий стол](./images/new_desktop.png)
