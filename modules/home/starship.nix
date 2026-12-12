@@ -1,39 +1,36 @@
-{pkgs,...}:
-{programs.starship = {
+{pkgs, ...}: {
+  programs.starship = {
     enable = true;
-    # При желании можно подмешать готовый пресет:
-    # presets = [ "nerd-font-symbols" ];
-
     settings = {
-      add_newline = false;
-      format = "$directory$git_branch$git_status$nix_shell$cmd_duration$line_break$character";
+      add_newline = true;
+      format = "[\\[](bold blue)$nix_shell$username$hostname[\\]](bold blue)$directory$git_branch$line_break$character";
+
+
+      nix_shell = {
+        disabled = false;
+        heuristic = true;
+        format = "[$symbol]($style)";
+        symbol = "󱄅";
+        style = "bold blue";
+      };
+
+      username = {
+        show_always = true;
+        format = "[$user]($style)";
+        style_user = "bold blue";
+        style_root = "bold red";
+      };
+
+      hostname = {
+        ssh_only = false;
+        format = "[@$hostname]($style)";
+        style = "bold blue";
+      };
 
       directory = {
         truncation_length = 3;
         truncate_to_repo = true;
         style = "bold blue";
-      };
-
-      git_branch = {
-        symbol = " ";
-        style = "bold purple";
-      };
-
-      git_status = {
-        format = "([$all_status$ahead_behind]($style) )";
-        style = "bold red";
-      };
-
-      nix_shell = {
-        format = "via [$symbol$state]($style) ";
-        symbol = " ";
-        style = "bold cyan";
-      };
-
-      cmd_duration = {
-        min_time = 2000;
-        format = "took [$duration]($style) ";
-        style = "bold yellow";
       };
 
       character = {
