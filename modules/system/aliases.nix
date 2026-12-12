@@ -1,3 +1,4 @@
+
 { pkgs, ... }:
 
 {
@@ -14,7 +15,8 @@
 #    nixup-drift   = "cd /etc/nixos && sudo nix flake update driftwm && sudo nixos-rebuild switch --flake .#nixos";
     nixup-zapret  = "cd /etc/nixos && sudo nix flake update zapret-discord-youtube && sudo nixos-rebuild switch --flake .#nixos";
     nixup-umbriel = "cd /etc/nixos && sudo nix flake update umbriel && sudo nixos-rebuild switch --flake .#nixos";
-
+    nixup-portal = "cd /etc/nixos && sudo nix flake update xdg-desktop-portal-umbriel && sudo nixos-rebuild switch --flake .#nixos";
+    nixup-luciole = "cd /etc/nixos && sudo nix flake update luciole && sudo nixos-rebuild switch --flake .#nixos";
     # Управление zapret
     zaps = "sudo systemctl status zapret-discord-youtube";       # status
     zapr = "sudo systemctl restart zapret-discord-youtube";      # restart

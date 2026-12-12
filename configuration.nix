@@ -63,11 +63,23 @@
     LC_TIME = "ru_RU.UTF-8";
   };
 
-  # Enable the Desktop Environment.
-  # services.displayManager.gdm.enable = false;
-  # services.desktopManager.gnome.enable = false;
+  # Enable the Gnome Desktop Environment.
+  services.displayManager.gdm.enable = false;
+  services.desktopManager.gnome.enable = false;
   #Ly greeter
-  services.displayManager.ly.enable = true;
+  services.displayManager.ly.enable = false;
+  #Noctalia greeter
+  services.displayManager.noctalia-greeter = {
+  enable = true;
+  settings = {
+    cursor.size = 24;
+    keyboard.layout = "us";
+  };
+  cursorTheme = {
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice";
+  };
+};
   #niri
   programs.niri.enable = false;
   #x11 (xfce)
@@ -79,16 +91,7 @@
     variant = "";
     options = "grp:win_space_toggle";
   };
-  #CWM
-  /*services.xserver = {
-  windowManager.cwm.enable = false;
-  displayManager.sessionCommands = ''
-  xrandr --output DP-0 --mode 1920x1080 --rate 144.002 &
-  feh --bg-fill Pictures/wallpapers/QIP\ Shot\ -\ Screen\ 784.jpg &
-  polybar main & 
-  '';
- };
-*/
+  
   # Enable CUPS to print documents.
   services.printing.enable = false;
 
@@ -120,16 +123,21 @@
     ];
   };
 #programs
+programs.starship.enable = true;
   programs.firefox.enable = true;
   programs.steam = {
-  enable = true;
-  extest.enable = true; 
+   enable = true;
+   extest.enable = true; 
 };
   programs.xwayland.enable = true;
+ programs.wireshark = {
+  enable = false;
+  package = pkgs.wireshark;
+ };
   #programs.throne.enable = true;
   #programs.throne.tunMode.enable = true;
 programs.nix-ld = {
-  enable = false;
+  enable = true;
   libraries = with pkgs; [
     libx11
     libxext
@@ -157,12 +165,12 @@ programs.nix-ld = {
   ];
 };
   #Sunshine
- /* services.sunshine = {
+  services.sunshine = {
   enable = false;
   autoStart = true;
   capSysAdmin = true;
   openFirewall = true;
-};*/
+};
   programs.appimage = {
   enable = true;
   binfmt = true;
@@ -192,10 +200,6 @@ programs.nix-ld = {
  services.udisks2.enable = true;
  security.polkit.enable = true;
  services.flatpak.enable = true; 
- programs.wireshark = {
- enable = false;
- package = pkgs.wireshark;
- };
  services.gvfs.enable = true;
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

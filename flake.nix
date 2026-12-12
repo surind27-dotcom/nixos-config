@@ -27,7 +27,7 @@
         {
           services.zapret-discord-youtube = {
             enable = true;
-            configName = "general (ALT14)";
+            configName = "general (ALT4)";
             gameFilter = "all";
             youtubeWs = "ws-disorder";
             ipv6 = true;

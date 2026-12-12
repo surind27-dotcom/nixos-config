@@ -8,6 +8,7 @@
     kitty 
    # xwayland-satellite  
     mpv 
+    mpvpaper
     zed-editor
    # blender
    # gimp  
