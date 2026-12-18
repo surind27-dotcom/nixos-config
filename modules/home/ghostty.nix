@@ -15,9 +15,6 @@
       live_config_reload = true;
       confirm_os_window_close = 0;
     };
-
-    extraConfig = ''
-      include ~/.config/ghostty/themes/noctalia.conf
-    '';
+  config-file = ~/.config/ghostty/themes/noctalia
   };
 }
