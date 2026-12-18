@@ -44,36 +44,36 @@ in
 
         # ── Hardware ──────────────────────────────────────────
         { type = "custom"; format = "${gray}── Hardware ──"; }
-        { type = "host";   key = "${iconLaptop} PC";    keyWidth = 12; keyColor = "green"; }
+        { type = "host";   key = "${iconLaptop} PC";    keyWidth = 12; keyColor = "#ebbcba"; }
         
         # CPU и GPU очищены от скобок и частоты:
-        { type = "cpu";    key = "${iconChip} CPU";     keyWidth = 12; keyColor = "green"; format = "{name}"; }
-        { type = "gpu";    key = "${iconGpu} GPU";      keyWidth = 12; keyColor = "green"; format = "{name}"; }
+        { type = "cpu";    key = "${iconChip} CPU";     keyWidth = 12; keyColor = "#ebbcba"; format = "{name}"; }
+        { type = "gpu";    key = "${iconGpu} GPU";      keyWidth = 12; keyColor = "#ebbcba"; format = "{name}"; }
         
-        { type = "memory"; key = "${iconMemory} RAM";   keyWidth = 12; keyColor = "green"; }
-        { type = "disk"; key = "${iconDisk} Disk"; keyWidth = 12; keyColor = "green"; 
-  format = "{1} / {2} ({3})"; } # Оставит только "Занято / Всего (Процент)"
+        { type = "memory"; key = "${iconMemory} RAM";   keyWidth = 12; keyColor = "#ebbcba"; }
+        { type = "disk"; key = "${iconDisk} Disk"; keyWidth = 12; keyColor = "#ebbcba"; 
+  format = "{1} / {2} ({3})"; } 
 
         "break"
 
         # ── Software ──────────────────────────────────────────
         { type = "custom"; format = "${gray}── Software ──"; }
-        { type = "os";       key = "${iconNixos} OS";       keyWidth = 12; keyColor = "yellow"; }
-        { type = "kernel";   key = "${iconLinux} Kernel";   keyWidth = 12; keyColor = "yellow"; }
+        { type = "os";       key = "${iconNixos} OS";       keyWidth = 12; keyColor = "#ebbcba"; }
+        { type = "kernel";   key = "${iconLinux} Kernel";   keyWidth = 12; keyColor = "#ebbcba"; }
 #        { type = "bios";     key = "${iconBios} BIOS";      keyWidth = 12; keyColor = "yellow"; }
-        { type = "packages"; key = "${iconPackage} Pkgs";   keyWidth = 12; keyColor = "yellow";
+        { type = "packages"; key = "${iconPackage} Pkgs";   keyWidth = 12; keyColor = "#ebbcba";
           disabled = [ "flatpak" "snap" ]; }
-        { type = "shell";    key = "${iconShell} Shell";    keyWidth = 12; keyColor = "yellow"; }
+        { type = "shell";    key = "${iconShell} Shell";    keyWidth = 12; keyColor = "#ebbcba"; }
 
         "break"
 
         # ── Desktop ───────────────────────────────────────────
         { type = "custom"; format = "${gray}── Desktop ──"; }
-        { type = "de";       key = "${iconDe} DE";          keyWidth = 12; keyColor = "blue"; }
+        { type = "de";       key = "${iconDe} DE";          keyWidth = 12; keyColor = "#ebbcba"; }
 #        { type = "lm";       key = "${iconLm} LM";          keyWidth = 12; keyColor = "blue"; }
-        { type = "wm";       key = "${iconWm} WM";          keyWidth = 12; keyColor = "blue"; }
-        { type = "wmtheme";  key = "${iconWmTheme} Theme";  keyWidth = 12; keyColor = "blue"; }
-        { type = "terminal"; key = "${iconTerminal} Term";  keyWidth = 12; keyColor = "blue"; }
+        { type = "wm";       key = "${iconWm} WM";          keyWidth = 12; keyColor = "#ebbcba"; }
+        { type = "wmtheme";  key = "${iconWmTheme} Theme";  keyWidth = 12; keyColor = "#ebbcba"; }
+        { type = "terminal"; key = "${iconTerminal} Term";  keyWidth = 12; keyColor = "#ebbcba"; }
 
         "break"
 
@@ -81,17 +81,17 @@ in
         { type = "custom"; format = "${gray}── Uptime / Age ──"; }
         {
           type     = "command";
-          key      = "› OS Age";
+          key      = "OS Age";
           keyWidth = 12;
-          keyColor = "magenta";
+          keyColor = "#ebbcba";
           text     = "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days";
         }
-        { type = "uptime";   key = "› Uptime";   keyWidth = 12; keyColor = "magenta"; }
-        { type = "datetime"; key = "› DateTime"; keyWidth = 12; keyColor = "magenta"; }
+        { type = "uptime";   key = "Uptime";   keyWidth = 12; keyColor = "#ebbcba"; }
+        { type = "datetime"; key = "DateTime"; keyWidth = 12; keyColor = "#ebbcba"; }
 
         "break"
 
-        { type = "colors"; paddingLeft = 2; symbol = "circle"; }
+#        { type = "colors"; paddingLeft = 2; symbol = "circle"; }
       ];
     };
   };

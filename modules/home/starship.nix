@@ -6,7 +6,7 @@
       format = "$username$hostname$directory$cmd_duration$line_break$character";
     username = {
       show_always = true;
-      format = "[$user](bold blue)";
+      format = "[nepupa](bold blue)";
       style_root = "fg:white bg:red";
     };
 
